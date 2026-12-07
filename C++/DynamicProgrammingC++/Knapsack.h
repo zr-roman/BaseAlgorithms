@@ -1,4 +1,5 @@
-﻿#pragma once
+#pragma once
+#include <cstddef>
 
 #include<vector>
 
@@ -9,7 +10,7 @@ struct Item {
 	size_t weight;
 };
 
-vector<Item> Knapsack( vector<Item>& items, size_t total_weight ) {
+inline vector<Item> Knapsack( vector<Item>& items, size_t total_weight ) {
 
 	vector<vector<size_t>> m;
 	for ( size_t i = 0; i <= items.size(); i++ ) {
@@ -26,7 +27,7 @@ vector<Item> Knapsack( vector<Item>& items, size_t total_weight ) {
 	// 2) сумма value предмета и значения, которое получается так: 
 	//    подняться на одну ячейку выше и из j вычесть вес предмета
 	for ( size_t i = 1; i < m.size(); i++ ) {
-		for ( size_t j = 1; j < m[ i ].size(); j++ ) {
+		for ( size_t j = 0; j < m[ i ].size(); j++ ) {
 			if ( j < items[ i-1 ].weight ) {
 				m[ i ][ j ] = m[ i - 1 ][ j ];
 			} else {
@@ -41,7 +42,7 @@ vector<Item> Knapsack( vector<Item>& items, size_t total_weight ) {
 
 	size_t i = m.size() - 1;
 	size_t j = total_weight;
-	while ( i > 0 && j > 0 ) {
+	while ( i > 0 ) {
 		if ( m[ i ][ j ] != m[ i - 1 ][ j ] ) {
 			res.push_back( items[ i - 1 ] );
 			j -= items[i - 1].weight;

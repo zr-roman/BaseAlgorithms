@@ -9,8 +9,7 @@ using namespace std;
 
 int main()
 {
-	vector<vector<int>> v;
-	cout << func(4, 4, v) << endl << endl;
+	cout << UniquePaths(4, 4) << endl << endl;
 
 	int n = 8;
 	

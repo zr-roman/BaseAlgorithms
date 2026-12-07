@@ -1,4 +1,6 @@
 #pragma once
+#include <cstddef>
+#include <iostream>
 
 #include<string>
 #include<vector>
@@ -13,7 +15,7 @@ enum class Arrow {
 	NONE
 };
 
-string LongestCommonSubsequence( string a, string b ) {
+inline string LongestCommonSubsequence( string a, string b ) {
 
 	vector<vector<size_t>> arr;
 	vector<vector<Arrow>> t;
