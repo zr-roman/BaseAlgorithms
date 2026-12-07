@@ -15,15 +15,18 @@ template <typename T>
 class Stack_vector {
 public:
 	void Push( const T& val ) {
-		top++;
 		arr.push_back( val );
+		top++;
 	};
 	
 	T Pop() {
 		if ( top == -1 ) {
 			throw new runtime_error("Stack underflow");
 		}
-		return arr[ top-- ];
+		auto value = arr.back();
+		arr.pop_back();
+		--top;
+		return value;
 	};
 	
 	T Peek() const {

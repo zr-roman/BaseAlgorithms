@@ -99,3 +99,9 @@ if(DP_HEADER_CHECKS)
         TestingForDynamicProgrammingC++/HeaderLink.cpp)
     target_include_directories(dynamic_programming_header_checks PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 endif()
+
+# Elementary data structures regression tests.
+add_executable(elementary_data_structures_tests TestingForElementaryDataStructuresC++/ElementaryDataStructuresTests.cpp)
+target_include_directories(elementary_data_structures_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(elementary_data_structures_tests PRIVATE GTest::gtest_main)
+gtest_discover_tests(elementary_data_structures_tests)

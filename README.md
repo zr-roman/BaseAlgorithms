@@ -14,7 +14,7 @@ so the standard library containers and algorithms are deliberately not used for 
 | Hash tables | `HashingC++` | `HashingC#` | C# |
 | Graphs | `GraphsC++` | `GraphsCs` | C#; C++ min-heap |
 | String matching | `StringMatching C++` | `StringMatchingC#` | C# |
-| Stacks, queues, lists | `ElementaryDataStructuresC++` | `ElementaryDataStructuresC#` | C# stacks and queues |
+| Stacks, queues, lists | `ElementaryDataStructuresC++` | `ElementaryDataStructuresC#` | C++ stacks, queues and lists; C# stacks and queues |
 | Binary search trees | `BinarySearchTreesC++` | | C++ (GoogleTest and Visual Studio) |
 | Binary search | `BinarySearchC++` | | none yet |
 | Dynamic programming | `DynamicProgrammingC++` | | C++ |
@@ -105,7 +105,20 @@ With Visual Studio generators add the configuration: `cmake --build C++/build --
 and `ctest --test-dir C++/build -C Debug`.
 
 CMake builds GoogleTest suites for sorting, random number generators, red-black trees, the graph min-heap,
-dynamic programming and operator overloading, as well as examples for some of these topics.
+dynamic programming, operator overloading and elementary data structures, as well as examples for some of these topics.
+
+To build and run only the elementary data structures tests with a Visual Studio generator:
+
+```powershell
+cmake --build C++/build --config Debug --target elementary_data_structures_tests
+ctest --test-dir C++/build -C Debug `
+  -R '^(StackTest|StackArray|StackList|StackTwoQueues|QueueTest|QueueArray|QueueList|ListTest|ThreeArrayList)' `
+  --output-on-failure
+```
+
+The tests cover stack and queue ordering and reuse, array queue wraparound and overflow,
+and basic list insertion and deletion. Run the configuration command above first if needed.
+
 Some files are not included in the CMake build:
 
 - `TestingForSortingsC++/UnitTest1.cpp` and `TestingForBinarySearchTreesC++/RBTest.cpp` use the

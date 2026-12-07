@@ -74,19 +74,13 @@ class Queue_array {
 public:
 
 	void Enqueue( T val ) {
-		if ( tail + 1 == head ) {
+		if ( head != -1 && (tail + 1) % static_cast<int>(N) == head ) {
 			throw runtime_error("Exceeded queue size limit");
 		}
 		if ( head == -1 ) {
-			head++;
-		}
-		if ( tail < int(arr.size() - 1) ) {
-			tail++;
+			head = tail = 0;
 		} else {
-			tail = 0;
-			if ( tail == head ) {
-				throw runtime_error("Exceeded queue size limit");
-			}
+			tail = (tail + 1) % static_cast<int>(N);
 		}
 		
 		arr[ tail ] = val;
@@ -98,13 +92,21 @@ public:
 		}
 		auto tmp = arr[ head ];
 		if ( head == tail ) {
-			head = tail = 0;
+			head = tail = -1;
+		} else {
+			head = (head + 1) % static_cast<int>(N);
 		}
-		head++;
 		return tmp;
 	};
 
-	inline T& Peek() const {
+	inline T& Peek() {
+		if ( head == -1 ) {
+			throw runtime_error("Queue is empty");
+		}
+		return arr[ head ];
+	};
+
+	inline const T& Peek() const {
 		if ( head == -1 ) {
 			throw runtime_error("Queue is empty");
 		}
@@ -152,7 +154,7 @@ public:
 
 		if ( head_root == tail ) {
 			head_root = nullptr;
-			tail == nullptr;
+			tail = nullptr;
 		} else {
 			head_root = head_root->next;
 		}
