@@ -33,10 +33,13 @@ public:
     // the postfix version takes a dummy int
     Person operator++(int);
 
+    // Removes one byte, not a Unicode character. Intended for ASCII names;
+    // removing a byte from UTF-8 text may leave an invalid UTF-8 sequence.
+    // An empty name remains empty.
     // prefix
     Person& operator--();
     
-    // postfix
+    // postfix: has the same byte-oriented behavior as prefix decrement
     // the postfix version takes a dummy int
     Person operator--(int);
 
