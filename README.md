@@ -12,14 +12,17 @@ so the standard library containers and algorithms are deliberately not used for 
 |---|---|---|---|
 | Sorting | `SortingsC++` | `SortingsC#` | C++ and C# |
 | Hash tables | `HashingC++` | `HashingC#` | C# |
-| Graphs | `GraphsC++` | `GraphsCs` | C# |
-| String matching | `StringMatching C++` | `StringMatchingC#` | none yet |
-| Stacks, queues, lists | `ElementaryDataStructuresC++` | `ElementaryDataStructuresC#` | none yet |
-| Binary search trees | `BinarySearchTreesC++` | | Visual Studio only |
+| Graphs | `GraphsC++` | `GraphsCs` | C#; C++ min-heap |
+| String matching | `StringMatching C++` | `StringMatchingC#` | C# |
+| Stacks, queues, lists | `ElementaryDataStructuresC++` | `ElementaryDataStructuresC#` | C# stacks and queues |
+| Binary search trees | `BinarySearchTreesC++` | | C++ (GoogleTest and Visual Studio) |
 | Binary search | `BinarySearchC++` | | none yet |
-| Dynamic programming | `DynamicProgrammingC++` | | none yet |
+| Dynamic programming | `DynamicProgrammingC++` | | C++ |
 | Permutations of a string | | `RecombinationsC#` | none yet |
+| Permutations | | `PermutationsC#` | C# |
 | Design patterns | `DesignPatternsC++` | | none yet |
+| Random number generators | `RandomNumberGenerationC++` | | C++ |
+| Operator overloading | `OperatorsC++` | | C++ |
 
 Code that has no tests yet has not been verified beyond manual runs.
 
@@ -65,23 +68,24 @@ Brute force, finite automaton, Knuth-Morris-Pratt, Boyer-Moore, Karp-Rabin.
 ## C#: build and test
 
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+Run these commands from the repository root:
 
 ```
-dotnet build BaseAlgorithms.sln
-dotnet test BaseAlgorithms.sln
+dotnet build "C#/BaseAlgorithms.sln"
+dotnet test "C#/BaseAlgorithms.sln"
 ```
 
 The hash table tests include a few speed checks. To skip them or to run only them:
 
 ```
-dotnet test BaseAlgorithms.sln --filter "TestCategory!=Performance"
-dotnet test BaseAlgorithms.sln --filter "TestCategory=Performance"
+dotnet test "C#/BaseAlgorithms.sln" --filter "TestCategory!=Performance"
+dotnet test "C#/BaseAlgorithms.sln" --filter "TestCategory=Performance"
 ```
 
 Three projects are console programs and can be run directly, for example:
 
 ```
-dotnet run --project "SortingsC#"
+dotnet run --project "C#/SortingsC#"
 ```
 
 The others are `StringMatchingC#` and `RecombinationsC#`.
@@ -92,20 +96,21 @@ Requires CMake 3.20 or newer and a C++20 compiler. GoogleTest is downloaded duri
 unless an installed copy is found.
 
 ```
-cmake -S . -B build
-cmake --build build
-ctest --test-dir build
+cmake -S C++ -B C++/build
+cmake --build C++/build
+ctest --test-dir C++/build
 ```
 
-With Visual Studio generators add the configuration: `cmake --build build --config Debug`
-and `ctest --test-dir build -C Debug`.
+With Visual Studio generators add the configuration: `cmake --build C++/build --config Debug`
+and `ctest --test-dir C++/build -C Debug`.
 
-CMake currently builds only the sorting library (`SortingsC++`) and its GoogleTest tests
-(`TestingForSortingsC++/UnitTest2.cpp`). The other C++ folders are source files without a build script:
+CMake builds GoogleTest suites for sorting, random number generators, red-black trees, the graph min-heap,
+dynamic programming and operator overloading, as well as examples for some of these topics.
+Some files are not included in the CMake build:
 
-- `TestingForSortingsC++/UnitTest1.cpp` and `TestingForBinarySearchTreesC++` are tests for the
-  Visual Studio native unit test framework.
-- `BinarySearchC++` is C++/CLI, and `RandomNumberGenerationC++` uses the Windows API.
+- `TestingForSortingsC++/UnitTest1.cpp` and `TestingForBinarySearchTreesC++/RBTest.cpp` use the
+  Visual Studio native unit test framework and are not included in the CMake build.
+- `BinarySearchC++` is C++/CLI, and `RandomNumberGenerationC++/RandomNumberGenerationC++.cpp` uses the Windows API.
 
 ## Repository layout
 
