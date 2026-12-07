@@ -1,25 +1,26 @@
 #pragma once
 
-#include <iostream>
+#include <memory>
 #include <string>
-using namespace std;
+#include <utility>
 
 class Person {
 public:
-    Person( string Name ) {
-        _name = Name;
-    };
-    void SetName( string s ) {
-        _name = s;
-    };
-    string GetName() const {
+    explicit Person( std::string name ) : _name( std::move( name ) ) {
+    }
+    void SetName( std::string name ) {
+        _name = std::move( name );
+    }
+    std::string GetName() const {
         return _name;
-    };
+    }
 
-    Person operator+( const Person& other );
-    shared_ptr<Person> operator+( shared_ptr<Person> other );
+    Person operator+( const Person& other ) const;
+    // Demonstrates returning a dynamically allocated result with shared ownership.
+    // Throws std::invalid_argument if other is null.
+    std::shared_ptr<Person> operator+( std::shared_ptr<Person> other ) const;
 
-    Person operator-( const Person& other );
+    Person operator-( const Person& other ) const;
 
     Person& operator+=( const Person& other );
 
@@ -40,6 +41,6 @@ public:
     Person operator--(int);
 
 private:
-    string _name;
+    std::string _name;
 
 };

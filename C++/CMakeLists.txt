@@ -78,6 +78,15 @@ target_include_directories(dynamic_programming_tests PRIVATE ${CMAKE_CURRENT_SOU
 target_link_libraries(dynamic_programming_tests PRIVATE GTest::gtest_main)
 gtest_discover_tests(dynamic_programming_tests)
 
+# Operator overloading example and tests.
+add_library(operators STATIC OperatorsC++/Source.cpp)
+target_include_directories(operators PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+add_executable(operators_example OperatorsC++/main.cpp)
+target_link_libraries(operators_example PRIVATE operators)
+add_executable(operators_tests TestingForOperatorsC++/OperatorsTests.cpp)
+target_link_libraries(operators_tests PRIVATE operators GTest::gtest_main)
+gtest_discover_tests(operators_tests)
+
 # These checks expose existing header self-containment and multiple-definition errors.
 option(DP_HEADER_CHECKS "Compile and link dynamic programming headers independently" OFF)
 if(DP_HEADER_CHECKS)
